@@ -37,7 +37,7 @@ def refresh(login):
     u = query("createdAt contributionsCollection{" + days + "}"
               "pullRequests{totalCount} issues{totalCount}"
               "repositoriesContributedTo(first:1,privacy:PUBLIC,contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount}"
-              "repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{stargazerCount "
+              "repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{name stargazerCount "
               "languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}")
     born, today = int(u["createdAt"][:4]), date.today()
     every = {}
@@ -48,6 +48,8 @@ def refresh(login):
                 every[d["date"]] = d["contributionCount"]
     size = {}
     for repo in u["repositories"]["nodes"]:
+        if repo["name"] == login:  # these scripts are not project code
+            continue
         for e in repo["languages"]["edges"]:
             size[e["node"]["name"]] = size.get(e["node"]["name"], 0) + e["size"]
     calendar = u["contributionsCollection"]["contributionCalendar"]
