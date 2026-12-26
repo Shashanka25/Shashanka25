@@ -1,0 +1,31 @@
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # daily, 06:47 in India
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: macos-latest # the lettering uses fonts that ship with macOS
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install fonttools==4.63.0 numpy==2.4.6
+      - run: python assets/build.py --refresh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save the new cards
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile cards"
+          git push
