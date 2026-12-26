@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install fonttools==4.63.0 numpy==2.4.6
-      - run: python assets/build.py --refresh
+      - run: python -B assets/build.py --refresh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Save the new cards
