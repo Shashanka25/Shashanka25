@@ -6,7 +6,7 @@ from collections import deque
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from draw import BG, DIM, INK, LANGS, SOFT, aurora, card, glyphs, measure, outline, plasma, text, wrap
+from draw import BG, DIM, INK, LANGS, SOFT, aurora, card, glyphs, learn, measure, outline, plasma, text, wrap
 
 DATA = Path(__file__).with_name("stats.json")
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
@@ -22,6 +22,17 @@ QUOTES = [
     ("Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
      "Martin Fowler"),
 ]
+# Languages that may join the stats card later. Their letters are saved now, so the daily job can draw them.
+MAYBE = ["C", "C++", "C#", "Java", "Go", "Rust", "Kotlin", "Swift", "PHP", "Ruby", "Shell", "Dart", "R", "Lua", "Vue", "Svelte",
+         "SCSS", "Dockerfile", "Makefile", "CMake", "MATLAB", "PLpgSQL", "Assembly", "Solidity", "Verilog", "Objective-C", "Razor", "Zig"]
+
+
+def learn_ahead():
+    """Saves the letters of everything that can show up on a later day."""
+    learn("0123456789,", "bold")
+    learn("0123456789,\u201c\u201d" + "".join(q for q, _ in QUOTES), "demi")
+    months = "".join(f"{date(2024, n, 1):%b}" for n in range(1, 13))
+    learn("0123456789,.% " + months + "".join(who for _, who in QUOTES) + "".join([*LANGS, *MAYBE]), "medium")
 
 
 # --------------------------------------------------------------------- data

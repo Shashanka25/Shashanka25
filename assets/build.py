@@ -2,7 +2,8 @@
 
 Edit the text or lists below, then run:  python3 assets/build.py
 Add --refresh to pull new numbers from GitHub first (needs the `gh` CLI).
-Needs macOS (for its fonts) and `pip install fonttools numpy`.
+Needs `pip install fonttools numpy`. Run it on a Mac when you add a character the
+cards have not used before: its outline is copied from the font into letters.json.
 
 draw.py      lettering, colours and the card frame
 live.py      contribution snake, stats and quotes
@@ -372,6 +373,7 @@ def social(slug, label, stops):
 if __name__ == "__main__":
     if "--refresh" in sys.argv:
         live.refresh(LOGIN)
+    live.learn_ahead()
     data = live.load()
     for m in (False, True):
         for name, svg in (("hero", hero(m)), ("about", about(m)), ("tech", tech(m)), ("snake", live.snake(m, data)),

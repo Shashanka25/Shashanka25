@@ -1,7 +1,11 @@
 """Shared drawing helpers: outlined lettering, colour, glows and the card frame."""
+import json
+import sys
 from functools import lru_cache
 from html import escape
+from pathlib import Path
 
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTCollection
@@ -22,6 +26,11 @@ FACES = {
 }
 
 
+# Outlines of the characters the cards use, so a build only needs the fonts for new ones.
+LETTERS = Path(__file__).with_name("letters.json")
+SAVED = json.loads(LETTERS.read_text()) if LETTERS.exists() else {}
+
+
 @lru_cache
 def face(key):
     path, full = FACES[key]
@@ -33,16 +42,35 @@ def face(key):
     return font.getBestCmap(), font.getGlyphSet(), font["hmtx"], kern
 
 
+def learn(chars, key):
+    """Copies any new characters from the font into letters.json."""
+    saved = SAVED.setdefault(key, {"glyphs": {}, "kern": {}})
+    new = sorted(set(chars) - set(saved["glyphs"]))
+    if not new:
+        return saved
+    if not Path(FACES[key][0]).exists():
+        sys.exit(f"No saved outline for {''.join(new)!r} ({FACES[key][1]}). Run assets/build.py once on a Mac and commit letters.json.")
+    cmap, gs, hmtx, kern = face(key)
+    for ch in new:
+        pen = DecomposingRecordingPen(gs)
+        gs[cmap[ord(ch)]].draw(pen)
+        saved["glyphs"][ch] = [hmtx[cmap[ord(ch)]][0], pen.value]
+    saved["glyphs"] = dict(sorted(saved["glyphs"].items()))
+    pairs = {a + b: kern.get((cmap[ord(a)], cmap[ord(b)])) for a in saved["glyphs"] for b in saved["glyphs"]}
+    saved["kern"] = {pair: v for pair, v in pairs.items() if v}
+    LETTERS.write_text(json.dumps(SAVED, separators=(",", ":"), ensure_ascii=False) + "\n")
+    return saved
+
+
 def glyphs(s, size, key, track=0):
-    """Yields (glyph name, x offset) and finally (None, total width)."""
-    cmap, _, hmtx, kern = face(key)
-    x, prev, k = 0, None, size / 1000
+    """Yields (character, x offset) and finally (None, total width)."""
+    saved = learn(s, key)
+    x, prev, k = 0, "", size / 1000
     for ch in s:
-        g = cmap[ord(ch)]
-        x += kern.get((prev, g), 0) * k
-        yield g, x
-        x += hmtx[g][0] * k + track
-        prev = g
+        x += saved["kern"].get(prev + ch, 0) * k
+        yield ch, x
+        x += saved["glyphs"][ch][0] * k + track
+        prev = ch
     yield None, x - track
 
 
@@ -51,11 +79,13 @@ def measure(s, size, key="medium", track=0):
 
 
 def outline(s, x, y, size, key, track=0):
-    gs, k = face(key)[1], size / 1000
-    pen = SVGPathPen(gs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip(".") or "0")
-    for g, dx in glyphs(s, size, key, track):
-        if g:
-            gs[g].draw(TransformPen(pen, (k, 0, 0, -k, x + dx, y)))
+    k = size / 1000
+    pen = SVGPathPen(None, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip(".") or "0")
+    for ch, dx in glyphs(s, size, key, track):
+        if ch:
+            move = TransformPen(pen, (k, 0, 0, -k, x + dx, y))
+            for step, points in SAVED[key]["glyphs"][ch][1]:
+                getattr(move, step)(*points)
     return pen.getCommands()
 
 

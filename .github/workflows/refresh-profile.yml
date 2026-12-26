@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   refresh:
-    runs-on: macos-latest # the lettering uses fonts that ship with macOS
+    runs-on: ubuntu-latest # letters.json holds the lettering, so no Mac fonts are needed
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
