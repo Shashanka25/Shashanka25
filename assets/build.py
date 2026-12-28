@@ -57,7 +57,8 @@ TECH = [
 ]
 LABELS = {"Next JS": "Next.js", "NodeJS": "Node.js", "TailwindCSS": "Tailwind CSS", "mlflow": "MLflow",
           "MicrosoftSQLServer": "Microsoft SQL Server"}
-SOCIALS = [("instagram", "Instagram", ("#FCCE25", "#E16462", "#B12A90")),
+SOCIALS = [("portfolio", "Portfolio", ("#B8FFE9", "#2FD3B5", "#8A6BFF")),
+           ("instagram", "Instagram", ("#FCCE25", "#E16462", "#B12A90")),
            ("linkedin", "LinkedIn", ("#7FD1FF", "#3D8BFF", "#6A5BE8")),
            ("email", "Email", ("#FFD9A0", "#F89540", "#E1495B"))]
 
@@ -300,6 +301,9 @@ DRAWN = {
     "Matplotlib": lambda: ('<path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM12 1.800a10.200 10.200 0 1 1 0 20.400 '
                            '10.200 10.200 0 0 1 0-20.400z"/><path d="M12 12 19.500 7.500A8.800 8.800 0 0 1 20.300 15zM12 12 9 4.500A8 8 0 0 1 14 4.300z'
                            'M12 12 6.500 17.800A8 8 0 0 1 4.300 13.500z"/>'),
+    # a globe, for the personal website
+    "Portfolio": lambda: ('<g fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10.800"/>'
+                          '<ellipse cx="12" cy="12" rx="4.700" ry="10.800"/><path d="M1.800 8.400H22.200M1.800 15.600H22.200"/></g>'),
 }
 
 

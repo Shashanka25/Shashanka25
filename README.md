@@ -12,7 +12,7 @@
 
 ## 🌐 Socials
 
-<a href="https://www.instagram.com/shankkz_25"><img src="assets/social-instagram.svg" height="48" alt="Instagram"></a> <a href="https://www.linkedin.com/in/shashanka-biswas-b09967395"><img src="assets/social-linkedin.svg" height="48" alt="LinkedIn"></a> <a href="mailto:shashankam25@gmail.com"><img src="assets/social-email.svg" height="48" alt="Email"></a>
+<a href="https://shashanka25.github.io/portfolio/"><img src="assets/social-portfolio.svg" height="48" alt="Portfolio"></a> <a href="https://www.instagram.com/shankkz_25"><img src="assets/social-instagram.svg" height="48" alt="Instagram"></a> <a href="https://www.linkedin.com/in/shashanka-biswas-b09967395"><img src="assets/social-linkedin.svg" height="48" alt="LinkedIn"></a> <a href="mailto:shashankam25@gmail.com"><img src="assets/social-email.svg" height="48" alt="Email"></a>
 
 ## 🚀 Featured Projects
 
